@@ -1,7 +1,7 @@
 {
   "name": "pm-webhooks",
   "version": "1.0.0",
-  "description": "Power Manufacturing webhook system for order management and notifications",
+  "description": "Power Manufacturing server-side tools on Vercel: order emails, webhooks, store helpers",
   "main": "index.js",
   "scripts": {
     "dev": "vercel dev",

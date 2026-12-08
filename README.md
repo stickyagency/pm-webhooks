@@ -1,12 +1,15 @@
 # Power Manufacturing Webhooks
 
-A scalable webhook system for Power Manufacturing that handles order management and automated notifications. This system is designed to run on Vercel and can be easily extended with additional webhooks.
+Power Manufacturing's one Vercel project, live at `pm-webhooks.vercel.app`: every server-side tool for the store lives here, from order emails to small endpoints the store's pages call. Add new ones as `api/<area>/<name>.js` instead of creating another Vercel project.
+
+Deploys: pushing `main` to GitHub deploys it (Vercel account "Shaun Pezeshki's projects", Git-connected). Secrets are environment variables in that Vercel project; `.env` is only for local runs. The `pm-webhooks` project in the "Shaun's Projects" team (`pm-webhooks-olive.vercel.app`) is an old CLI copy with no secrets that sends nothing; don't deploy there.
 
 ## Features
 
 - **Daily Order Reports**: Automated daily emails at 4pm ET for orders with 1-2 day delivery
 - **BigCommerce Integration**: Fetches orders and customer data from BigCommerce API
 - **SendGrid Email Service**: Sends formatted HTML and text emails
+- **Store helpers**: `GET /api/storefront/region` tells the theme the visitor's country and state, so the cookie banner shows only in California and outside the US
 - **Scalable Architecture**: Easy to add new webhooks and services
 - **Health Monitoring**: Built-in health checks and error handling
 
@@ -17,6 +20,8 @@ pm-webhooks/
 ├── api/
 │   ├── cron/
 │   │   └── daily-orders.js      # Daily cron job for order emails
+│   ├── storefront/
+│   │   └── region.js            # Visitor country/state for the cookie banner
 │   └── webhooks/
 │       └── index.js             # Main webhook router
 ├── config/
